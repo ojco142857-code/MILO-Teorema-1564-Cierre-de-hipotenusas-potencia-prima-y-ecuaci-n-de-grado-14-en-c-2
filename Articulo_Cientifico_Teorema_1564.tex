@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}{Proposici\'on}
+
+\title{\textbf{Cierre incondicional de hipotenusas potencia prima con exponente no potencia de $2$ y de la ecuaci\'on $2 y^2 = x^{14} + 1$ en el sector mixto de $c = 2$}\\[4pt]
+\large Teorema \#1564 del \'Indice Maestro de MILO (\texttt{cierre\_hipotenusa\_potencia\_primo\_e\_impar\_y\_mul7\_sector\_mixto\_c2\_8\_163}, Secci\'on 8.163)}
+
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{16 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dentro del programa \textbf{MILO} para el problema del cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($9/9$, $+z^2 > 0$, ocho sumas m\'agicas iguales a $3E$ y primitividad), se demuestra y certifica formalmente en Lean~4.36.0 + Mathlib el Teorema~\#1564 (Secci\'on~8.163) para el sector mixto del r\'egimen $c = 2$ en centros triprimos $N_3$ ($\omega(E) = 3$). El teorema establece dos cierres diof\'anticos incondicionales: (1) para todo entero impar $q \ge 3$, todo $j \ge 1$ y todo primo impar $t$, la hipotenusa $H$ definida por $2 H = q^{2jt} + 1$ posee al menos dos divisores primos distintos $p_1 \ne p_2$ y, en consecuencia, no puede ser potencia de un \'unico primo ($H \ne p^k$); y (2) para todo entero impar $x \ge 3$ (sin ninguna restricci\'on modular), la ecuaci\'on $2 y^2 = x^{14} + 1$ carece de soluciones enteras. Como motores estructurales adicionales se certifican: la reducci\'on exacta $2 p^k = q^{2e} + 1 \implies e = 2^m$; las cotas cuantitativas \'optimas del encajonamiento de Runge sobre $64 B$ ($64 B - M^2 \ge 7\,984$ y $(M + 1)^2 - 64 B \ge 3\,081$); los testigos de necesidad de las hip\'otesis ($H \in \{5, 41, 13, 1201\}$ para $e = 2^m$ y $(x, y) = (1, 1)$); y factorizaciones certificadas de los casos no ramificado y ramificado ($t \mid x + 1$).
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3 \times 3$, centros triprimos $N_3$, r\'egimen $c = 2$, divisor primo primitivo, m\'etodo de Runge, ecuaci\'on $2 y^2 = x^{14} + 1$, verificaci\'on formal en Lean~4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema cl\'asico del cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($9/9$) pregunta si existen nueve enteros positivos distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$ cuyos cuadrados $+z_j^2 > 0$ formen una matriz $3 \times 3$ primitiva con las ocho sumas (tres filas, tres columnas y dos diagonales) iguales a $3E$, en la l\'inea de Bremner~\cite{bremner}, Cain~\cite{cain}, Rome--Yamagishi~\cite{romeyamagishi} y Auel--Singer~\cite{auelsinger}.
+
+En \textbf{MILO}, con los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) cerrados, el estudio del nivel triprimo $N_3$ ($\omega(E) = 3$) en r\'egimen $c = 2$ conduce en la Secci\'on~8.163 (\texttt{HipotenusaNoCuadrada\_Acoplamiento\_8\_163.lean}) al an\'alisis de la hipotenusa $H$ asociada a la ecuaci\'on $2 H = q^{2e} + 1$ ($q \ge 3$ impar, $e \ge 1$). Dos preguntas centrales surgen de forma natural en este sector: primero, cu\'ando puede $H$ concentrarse en un \'unico primo ($H = p^k$); segundo, si la ecuaci\'on de grado $14$ correspondiente a $7 \mid e$, $2 y^2 = x^{14} + 1$, admite alguna soluci\'on entera no trivial. El Teorema~\#1564 responde ambas de manera completamente incondicional y elemental.
+
+\begin{theorem}[Teorema \#1564 de MILO y corolario de exponente potencia de $2$]\label{thm:1564}
+Se cumplen simult\'aneamente las afirmaciones siguientes:
+\begin{enumerate}
+\item (\textbf{Parte 1 — Dos primos distintos y cierre de $H = p^k$}) Para cualesquiera $q, j, t, H \in \mathbb{N}$ con $q \ge 3$ impar, $j \ge 1$, $t$ primo impar y $2 H = q^{2 j t} + 1$, existen primos $p_1 \ne p_2$ tales que $p_1 \mid H$ y $p_2 \mid H$. En particular, $H \ne p^k$ para todo primo $p$ y todo $k \in \mathbb{N}$.
+\item (\textbf{Corolario de exponente potencia de $2$}) Si $2 p^k = q^{2e} + 1$ con $q \ge 3$ impar, $e \ge 1$ y $p$ primo, entonces existe $m \in \mathbb{N}$ tal que $e = 2^m$.
+\item (\textbf{Parte 2 — Cierre incondicional de $7 \mid e$}) Para cualesquiera $x, y \in \mathbb{N}$ con $x \ge 3$ impar, la ecuaci\'on $2 y^2 = x^{14} + 1$ no posee soluciones.
+\end{enumerate}
+\end{theorem}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\ref{thm:1564} cierra incondicionalmente la rama de hipotenusa potencia prima $H = p^k$ siempre que el exponente $e$ tenga al menos un factor primo impar, y elimina por completo la subrama $7 \mid e$ ($2 y^2 = x^{14} + 1$) para todo impar $x \ge 3$ dentro de la Secci\'on~8.163. Este resultado \textbf{no} cierra por s\'i solo la rama $H = p^k$ cuando $e = 2^m$ (donde existen soluciones primas como $2 \cdot 41 = 3^4 + 1$), ni el resto de los exponentes y subcasos de $c = 2$, ni el cierre global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Divisor primo primitivo en $x^t + 1$ y reducci\'on a $e = 2^m$}
+
+Para demostrar la Parte~1, fijamos $x = q^{2j} \ge 9$ (impar) y escribimos $x + 1 = 2 H_j$ con $H_j \ge 5$. Como $t$ es primo impar, $(x + 1)$ divide a $x^t + 1$, generando la factorizaci\'on entera exacta
+\[
+x^t + 1 = (x + 1) B,\qquad H = H_j \cdot B.
+\]
+Como $H_j \ge 5$, existe al menos un primo $p_1 \mid H_j$ (y por tanto $p_1 \mid (x + 1)$ y $p_1 \mid H$). El coraz\'on de la prueba es una versi\'on autocontenida y elemental del teorema de Zsigmondy para el paso $x + 1 \to x^t + 1$: poniendo $Y = x + 1$, el desarrollo binomial de $(Y - 1)^t + 1$ produce
+\[
+B - t = Y \sum_{k=2}^{t} Y^{k-2} (-1)^{t-k} \binom{t}{k}.
+\]
+De esta identidad se deducen tres hechos exactos:
+\begin{enumerate}
+\item $\gcd(B, x + 1) \mid t$, pues $Y \mid (B - t)$.
+\item Si $t \mid (x + 1)$, entonces $t^2 \mid (B - t)$ (ya que $t \mid \binom{t}{2}$ para $k = 2$ y $t \mid Y^{k-2}$ para $k \ge 3$), lo que fuerza $t \mid B$ pero $t^2 \nmid B$.
+\item Por inducci\'on sobre $t \ge 3$, $(x + 1) t < x^t + 1$, luego $B > t$.
+\end{enumerate}
+Por consiguiente, tanto si $t \nmid (x + 1)$ (donde $B > 1$ tiene un primo $p_2 \ne t$) como si $t \mid (x + 1)$ (donde $B / t > 1$ tiene un primo $p_2 \ne t$ al ser $t^2 \nmid B$), existe un primo $p_2 \mid B$ con $p_2 \nmid (x + 1)$. De ah\'i $p_1 \ne p_2$ y $H$ nunca puede ser potencia de un solo primo. Por inducci\'on fuerte sobre $e$, esto implica que en $2 p^k = q^{2e} + 1$ ning\'un primo impar divide a $e$, obligando a $e = 2^m$.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$(q, j, t)$ & $x = q^{2j}$ & $H_j = (x+1)/2$ & $B = (x^t+1)/(x+1)$ & $\gcd(B, x+1)$ & Factorizaci\'on de $H$ & R\'egimen \\
+\hline
+$(3, 1, 3)$ & $9$ & $5$ & $73$ & $1$ & $5 \cdot 73$ & No ramificado \\
+$(3, 1, 5)$ & $9$ & $5$ & $5 \cdot 1181$ & $5 = t$ & $5^2 \cdot 1181$ & Ramificado ($t \mid x+1$) \\
+$(3, 1, 7)$ & $9$ & $5$ & $29 \cdot 16493$ & $1$ & $5 \cdot 29 \cdot 16493$ & No ramificado \\
+$(5, 1, 3)$ & $25$ & $13$ & $601$ & $1$ & $13 \cdot 601$ & No ramificado \\
+$(7, 1, 3)$ & $49$ & $5^2$ & $13 \cdot 181$ & $1$ & $5^2 \cdot 13 \cdot 181$ & No ramificado \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Cierre de $2 y^2 = x^{14} + 1$ por coprimalidad mod $7$ y encajonamiento de Runge}
+
+Supongamos $2 y^2 = x^{14} + 1$ con $x \ge 3$ impar. Escribiendo $x^2 + 1 = 2 A$ y
+\[
+B = x^{12} - x^{10} + x^8 - x^6 + x^4 - x^2 + 1,
+\]
+resulta $A \cdot B = y^2$. La identidad de B\'ezout polin\'omica
+\[
+7 = B - (x^2 + 1)\bigl(x^{10} - 2x^8 + 3x^6 - 4x^4 + 5x^2 - 6\bigr)
+\]
+muestra que todo divisor primo com\'un $p$ de $A$ y $B$ debe dividir a $7$, luego $p = 7$. Pero $x^2 \bmod 7 \in \{0, 1, 2, 4\}$, de modo que $7 \nmid (x^2 + 1)$ para todo entero $x$. Por tanto $\gcd(A, B) = 1$, lo que fuerza que $B$ sea un cuadrado perfecto: $B = z^2$ con $z = \gcd(B, y)$.
+
+Multiplicando por $64$ para cancelar denominadores en la aproximaci\'on asint\'otica de $\sqrt{B}$, definimos el polinomio entero $M(x) = 8 x^6 - 4 x^4 + 3 x^2 - 3$.
+
+\begin{proposition}[Certificado de brecha bilateral de Runge]\label{prop:runge}
+Para todo entero $x \ge 3$, los polinomios $B(x)$ y $M(x)$ satisfacen las identidades exactas y cotas \'optimas
+\begin{align*}
+64 B(x) - M(x)^2 &= 8 x^6 + 31 x^4 - 46 x^2 + 55 \ge 7\,984,\\
+(M(x) + 1)^2 - 64 B(x) &= 8 x^6 - 39 x^4 + 52 x^2 - 60 \ge 3\,081,
+\end{align*}
+alcanz\'andose ambas cotas exactamente en $x = 3$. En consecuencia, $M(x)^2 < (8z)^2 < (M(x) + 1)^2$, lo cual es imposible entre cuadrados de enteros consecutivos.
+\end{proposition}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|r|r|r|r|l|}
+\hline
+$x$ & $B(x)$ & $M(x)$ & $64 B - M^2$ & $(M+1)^2 - 64 B$ & Observaci\'on \\
+\hline
+$1$ & $1$ & $4$ & $48$ & $-39$ & Frontera: soluci\'on trivial $(1, 1)$ \\
+$2$ & $3\,277$ & $457$ & $879$ & $36$ & Encajonamiento ya positivo (par) \\
+$3$ & $478\,297$ & $5\,532$ & $7\,984$ & $3\,081$ & M\'inimo impar: cotas \'optimas \\
+$5$ & $234\,750\,601$ & $122\,572$ & $143\,280$ & $101\,865$ & Brecha estrictamente creciente \\
+$7$ & $13\,564\,461\,457$ & $931\,732$ & $1\,013\,424$ & $850\,041$ & Brecha estrictamente creciente \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Necesidad estricta de las hip\'otesis en ambas partes}
+
+Las hip\'otesis del Teorema~\ref{thm:1564} son ajustadas:
+\begin{itemize}
+\item En la Parte~1, cuando $e = 2^m$ carece de divisor primo impar, la ecuaci\'on $2 H = q^{2e} + 1$ s\'i produce hipotenusas primas: $(q, e) = (3, 1) \Rightarrow H = 5$, $(3, 2) \Rightarrow H = 41$, $(5, 1) \Rightarrow H = 13$ y $(7, 2) \Rightarrow H = 1201$, todos primos certificados.
+\item En la Parte~2, al suprimir $3 \le x$, el valor impar $x = 1$ satisface exactamente $2 \cdot 1^2 = 1^{14} + 1$ (donde $B(1) = 1 = 1^2$ y $(M(1)+1)^2 - 64 B(1) = -39 < 0$).
+\end{itemize}
+
+\section{Verificaci\'on formal en Lean~4.36.0 + Mathlib}
+
+Los m\'odulos \texttt{Teorema1564HipotenusaPotenciaMul7.lean} (extracto puro) y \texttt{Teorema1564HipotenusaPotenciaMul7Verificado.lean} se compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{lean -j 1}) con \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS = 0}.
+
+\begin{quote}
+\small\texttt{export LEAN\_NUM\_THREADS=1}\\
+\texttt{lake build Teorema1564HipotenusaPotenciaMul7}\\
+\texttt{lake build Teorema1564HipotenusaPotenciaMul7Verificado}
+\end{quote}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{4.9cm}|p{5.6cm}|p{4.5cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{cierre\_hipotenusa\_\allowbreak potencia\_primo\_e\_impar\_\allowbreak y\_mul7\_sector\_mixto\_\allowbreak c2\_8\_163} & Teorema \#1564: dos primos en $H$ (Parte 1) e imposibilidad de $2 y^2 = x^{14} + 1$ (Parte 2) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{corolario\_exponente\_\allowbreak potencia\_de\_dos\_1564} & $2 p^k = q^{2e} + 1 \implies \exists m,\; e = 2^m$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{certificado\_brecha\_\allowbreak runge\_1564} & Identidades de $64 B - M^2 \ge 7984$ y $(M+1)^2 - 64 B \ge 3081$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{necesidad\_hipotesis\_\allowbreak y\_fronteras\_1564} & Testigos primos $H \in \{5, 41, 13, 1201\}$ y frontera $(1, 1)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{testigos\_zsigmondy\_\allowbreak parte1\_1564} & Casos no ramificado ($365, 7813$) y ramificado ($29525$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{teorema\_maestro\_1564\_\allowbreak hipotenusa\_potencia\_mul7} & S\'intesis maestra del Logro \#38 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain} R.~Cain, \emph{Magic squares of squares}, documento de s\'intesis y tabulaci\'on diof\'antica.
+\bibitem{romeyamagishi} N.~Rome y S.~Yamagishi, \emph{On the magic square of squares problem}, prepublicaci\'on aritm\'etica sobre puntos racionales en intersecciones de cu\'adricas.
+\bibitem{auelsinger} A.~Auel y A.~Singer, \emph{Geometry of magic squares of squares}, an\'alisis geom\'etrico-aritm\'etico de configuraciones $3 \times 3$.
+\bibitem{milo_fuente} G.~A.~Rojas Avil\'es (MILO), \texttt{FORMAL\_N3/HipotenusaNoCuadrada\_Acoplamiento\_8\_163.lean}, l\'ineas 616--761 (Teorema \#1564).
+\bibitem{dem_completa} G.~A.~Rojas Avil\'es (MILO), \emph{Demostraci\'on Completa del Teorema \#1564}, documento adjunto en este paquete.
+\end{thebibliography}
+
+\end{document}

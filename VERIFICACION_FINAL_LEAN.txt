@@ -1,0 +1,26 @@
+VERIFICACION FINAL LEAN 4.36.0 + MATHLIB — LOGRO #38 (TEOREMA #1564 DE MILO)
+============================================================================
+Fecha local (Honda, Tolima, Colombia): 2026-12-16 14:38:14 -05:00
+Paquete Lake: Teorema1564HipotenusaPotenciaMul7
+Toolchain: leanprover/lean4:v4.36.0
+Modo de ejecucion: en serie (LEAN_NUM_THREADS=1, lean -j 1)
+
+1. Extracto puro: Teorema1564HipotenusaPotenciaMul7.lean
+   - EXIT_CODE_PURO: 0
+   - Errores: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+   - Axiomas (#print axioms):
+     * CuadradosMagicos3x3.Nivel3.Seccion8_163.cierre_hipotenusa_potencia_primo_e_impar_y_mul7_sector_mixto_c2_8_163 : [propext, Classical.choice, Quot.sound]
+
+2. Objetivo verificado: Teorema1564HipotenusaPotenciaMul7Verificado.lean
+   - EXIT_CODE_VERIFICADO: 0
+   - Errores: 0 | Warnings: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+   - Axiomas (#print axioms):
+     * CuadradosMagicos3x3.Nivel3.Seccion8_163.cierre_hipotenusa_potencia_primo_e_impar_y_mul7_sector_mixto_c2_8_163 : [propext, Classical.choice, Quot.sound]
+     * MILO.Logro38.Teorema1564.corolario_exponente_potencia_de_dos_1564 : [propext, Classical.choice, Quot.sound]
+     * MILO.Logro38.Teorema1564.certificado_brecha_runge_1564 : [propext, Classical.choice, Quot.sound]
+     * MILO.Logro38.Teorema1564.necesidad_hipotesis_y_fronteras_1564 : [propext, Classical.choice, Quot.sound]
+     * MILO.Logro38.Teorema1564.testigos_zsigmondy_parte1_1564 : [propext, Classical.choice, Quot.sound]
+     * MILO.Logro38.Teorema1564.teorema_maestro_1564_hipotenusa_potencia_mul7 : [propext, Classical.choice, Quot.sound]
+
+3. Procesos residuales: LEAN_ACTIVOS: 0
+Estado final: CERTIFICADO INCONDICIONALMENTE (solo axiomas estandar).

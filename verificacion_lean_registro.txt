@@ -1,0 +1,30 @@
+=== REGISTRO DE COMPILACION SERIAL LEAN 4.36.0 — LOGRO #38 (TEOREMA #1564) ===
+Fecha local (Honda, Tolima): 2026-12-16 14:38:14 -05:00
+LEAN_NUM_THREADS=1
+
+=== VERSION ===
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+=== COMPILACION EN SERIE: Teorema1564HipotenusaPotenciaMul7.lean ===
+EXIT_CODE_PURO=0
+'CuadradosMagicos3x3.Nivel3.Seccion8_163.cierre_hipotenusa_potencia_primo_e_impar_y_mul7_sector_mixto_c2_8_163' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== COMPILACION EN SERIE: Teorema1564HipotenusaPotenciaMul7Verificado.lean ===
+EXIT_CODE_VERIFICADO=0
+'CuadradosMagicos3x3.Nivel3.Seccion8_163.cierre_hipotenusa_potencia_primo_e_impar_y_mul7_sector_mixto_c2_8_163' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Logro38.Teorema1564.corolario_exponente_potencia_de_dos_1564' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Logro38.Teorema1564.certificado_brecha_runge_1564' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Logro38.Teorema1564.necesidad_hipotesis_y_fronteras_1564' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Logro38.Teorema1564.testigos_zsigmondy_parte1_1564' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Logro38.Teorema1564.teorema_maestro_1564_hipotenusa_potencia_mul7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LEAN_ACTIVOS: 0

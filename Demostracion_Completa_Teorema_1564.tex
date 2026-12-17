@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\title{\textbf{Demostraci\'on Completa del Teorema \#1564 de MILO}\\[4pt]
+\large \texttt{cierre\_hipotenusa\_potencia\_primo\_e\_impar\_\allowbreak y\_mul7\_sector\_mixto\_c2\_8\_163}\\[3pt]
+\normalsize Cierre de hipotenusa potencia prima cuando $t \mid e$ ($t$ primo impar), reducci\'on $e = 2^m$ y cierre incondicional de $2 y^2 = x^{14} + 1$ por encajonamiento de Runge}
+
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{16 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento expone la demostraci\'on paso a paso, autocontenida y verificada en SymPy y Lean~4.36.0 + Mathlib del \textbf{Teorema \#1564} del \'Indice Maestro de MILO (\texttt{CuadradosMagicos3x3.\allowbreak Nivel3.\allowbreak Seccion8\_163.\allowbreak cierre\_hipotenusa\_\allowbreak potencia\_primo\_e\_impar\_\allowbreak y\_mul7\_sector\_mixto\_c2\_8\_163}), perteneciente al programa sobre el cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3E$, primitividad) en el nivel triprimo $N_3$ ($\omega(E) = 3$, r\'egimen $c = 2$, Secci\'on~8.163).
+
+\medskip
+\noindent\textbf{Enunciado completo.}
+\begin{enumerate}
+\item (\textbf{Parte 1 del Teorema \#1564}) Para cualesquiera $q, j, t, H \in \mathbb{N}$ tales que $q \ge 3$ es impar, $j \ge 1$, $t$ es primo impar y $2 H = q^{2 j t} + 1$, existen dos primos distintos $p_1 \ne p_2$ que dividen a $H$; por tanto $H \ne p^k$ para todo primo $p$ y todo $k \in \mathbb{N}$.
+\item (\textbf{Parte 2 del Teorema \#1564}) Para cualesquiera $x, y \in \mathbb{N}$ con $x \ge 3$ impar, la ecuaci\'on $2 y^2 = x^{14} + 1$ no tiene soluciones (\texttt{False}).
+\item (\textbf{Motores estructurales}) Se demuestran sin omisiones:
+\begin{enumerate}
+\item[(i)] el corolario exacto $2 p^k = q^{2e} + 1 \implies \exists m \in \mathbb{N},\; e = 2^m$;
+\item[(ii)] el certificado cuantitativo de brecha bilateral de Runge $64 B - M^2 \ge 7\,984$ y $(M + 1)^2 - 64 B \ge 3\,081$ para todo $x \ge 3$ (alcanzadas en $x = 3$);
+\item[(iii)] los testigos de necesidad de las hip\'otesis ($H \in \{5, 41, 13, 1201\}$ para $e = 2^m$ y $(x, y) = (1, 1)$ para $x = 1$); y
+\item[(iv)] los testigos factorizados de los casos no ramificado y ramificado ($t \mid x + 1$) de la Parte~1.
+\end{enumerate}
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Este logro cierra incondicionalmente la rama $H = p^k$ cuando $e$ tiene un divisor primo impar y la rama $7 \mid e$ ($2 y^2 = x^{14} + 1$) para todo impar $x \ge 3$ en la Secci\'on~8.163. No cierra por s\'i solo la rama $H = p^k$ con $e = 2^m$, las dem\'as ramas de $c = 2$, el cierre global de $N_3$ ni el problema $9/9$ con $\omega(E) \ge 4$.
+
+\section*{Paso 1. Cota exponencial elemental $(x + 1) t < x^t + 1$ para $x, t \ge 3$}
+
+Demostramos por inducci\'on sobre $t \ge 3$ que para todo entero $x \ge 3$:
+\[
+(x + 1) t < x^t + 1.
+\]
+\begin{itemize}
+\item \textbf{Base $t = 3$:} Como $x \ge 3$, tenemos $x^2 \ge 9$, luego $x^3 \ge 9 x$. Como $9 x > 3 x + 2$ para $x \ge 3$ (pues $6 x \ge 18 > 2$), resulta $x^3 + 1 > 3 x + 3 = (x + 1) \cdot 3$.
+\item \textbf{Paso inductivo $k \to k + 1$ ($k \ge 3$):} Suponemos $(x + 1) k < x^k + 1$. Como $x \ge 3$, se cumple $x^{k+1} = x \cdot x^k \ge 3 x^k$. Por otro lado, para $k \ge 1$ vale $(x + 1)(k + 1) = (x + 1) k + (x + 1) \le 3 (x + 1) k$. Combinando con la hip\'otesis inductiva:
+\[
+(x + 1)(k + 1) \le 3 (x + 1) k < 3 (x^k + 1) = 3 x^k + 3.
+\]
+Como $(x + 1)(k + 1) \le 3 x^k$ (al ser $(x + 1) k \le x^k$, dado que $(x + 1) k < x^k + 1$ en enteros implica $(x + 1) k \le x^k$), concluimos $(x + 1)(k + 1) \le 3 x^k \le x^{k+1} < x^{k+1} + 1$.
+\end{itemize}
+
+\section*{Paso 2. Lema del divisor primo primitivo en $(x + 1) B = x^t + 1$}
+
+Sea $x \ge 3$, $t$ primo impar ($t \ge 3$) y $(x + 1) B = x^t + 1$. Ponemos $Y = x + 1 \ge 4$ en $\mathbb{Z}$, de modo que $x = Y - 1$. Aplicando el teorema del binomio y usando $(-1)^t = -1$ y $(-1)^{t-1} = 1$:
+\[
+x^t + 1 = (Y - 1)^t + 1 = \sum_{k=0}^{t} \binom{t}{k} Y^k (-1)^{t-k} + 1 = t Y + Y^2 \sum_{k=2}^{t} \binom{t}{k} Y^{k-2} (-1)^{t-k}.
+\]
+Dividiendo por $Y \ne 0$ en $\mathbb{Z}$ obtenemos la identidad fundamental:
+\[
+B - t = Y \cdot S, \qquad S := \sum_{k=2}^{t} \binom{t}{k} Y^{k-2} (-1)^{t-k} \in \mathbb{Z}.
+\]
+De aqu\'i extraemos tres consecuencias inmediatas:
+\begin{enumerate}
+\item \textbf{Control del m\'aximo com\'un divisor:} Todo divisor com\'un de $B$ y $Y = x + 1$ divide a $B - (B - t) = t$; por tanto $\gcd(B, x + 1) \mid t$.
+\item \textbf{Tama\~no estricto de $B$:} Por el Paso~1, $(x + 1) t < x^t + 1 = (x + 1) B$, luego $t < B$.
+\item \textbf{Comportamiento $t$-adic en el caso ramificado $t \mid (x + 1)$:} Si $t \mid Y$, entonces en cada t\'ermino de la suma $S$:
+\begin{itemize}
+\item para $k = 2$, $t$ divide a $\binom{t}{2} = t \cdot \frac{t - 1}{2}$ (porque $t - 1$ es par);
+\item para $k \ge 3$, $t \mid Y \mid Y^{k-2}$.
+\end{itemize}
+As\'i $t \mid S$, y multiplicando por $t \mid Y$ resulta $t^2 \mid Y S = B - t$. Esto implica $t \mid B$ pero $t^2 \nmid B$ (pues si $t^2 \mid B$ entonces $t^2 \mid B - (B - t) = t$, absurdo para $t \ge 3$).
+\end{enumerate}
+
+Ahora separamos los dos casos para construir un primo $\ell \mid B$ con $\ell \nmid (x + 1)$:
+\begin{itemize}
+\item \textbf{Caso $t \mid (x + 1)$:} Como $t \mid B$ y $t < B$, escribimos $B = t m$ con $m > 1$. Sea $\ell$ un primo que divide a $m$. Como $t^2 \nmid B$, necesariamente $\ell \ne t$. Si $\ell \mid (x + 1)$, entonces $\ell \mid \gcd(B, x + 1) \mid t$, obligando a $\ell = t$, contradicci\'on.
+\item \textbf{Caso $t \nmid (x + 1)$:} Como $B > t \ge 3$, existe un primo $\ell \mid B$. Si $\ell \mid (x + 1)$, entonces $\ell \mid \gcd(B, x + 1) \mid t$, luego $\ell = t$, contradiciendo $t \nmid (x + 1)$.
+\end{itemize}
+En ambos casos existe un primo $\ell \mid B$ tal que $\ell \nmid (x + 1)$.
+
+\section*{Paso 3. Demostraci\'on de la Parte~1 del Teorema \#1564 y corolario $e = 2^m$}
+
+Sean $q \ge 3$ impar, $j \ge 1$, $t$ primo impar y $2 H = q^{2 j t} + 1$. Ponemos $x = q^{2j}$, que es impar y satisface $x \ge q^2 \ge 9$. Como $x + 1$ es par, existe $H_j \in \mathbb{N}$ con $x + 1 = 2 H_j$ y $H_j \ge 5$. Como $t$ es impar, $(x + 1) \mid (x^t + 1)$, luego $x^t + 1 = (x + 1) B$ y
+\[
+2 H = q^{2 j t} + 1 = x^t + 1 = 2 H_j B \implies H = H_j B.
+\]
+Como $H_j \ge 5$, existe un primo $p_1 \mid H_j$, el cual divide a $H$ y a $x + 1 = 2 H_j$. Por el Paso~2 existe un primo $p_2 \mid B$ (luego $p_2 \mid H$) tal que $p_2 \nmid (x + 1)$. Por tanto $p_1 \ne p_2$. Si existieran un primo $p$ y un exponente $k$ con $H = p^k$, entonces $p_1 \mid p^k$ y $p_2 \mid p^k$ forzar\'ian $p_1 = p = p_2$, contradicci\'on. Esto completa la \textbf{Parte~1 del Teorema \#1564}.
+
+\medskip
+\noindent\textbf{Corolario ($e = 2^m$):} Si $2 p^k = q^{2e} + 1$ con $q \ge 3$ impar, $e \ge 1$ y $p$ primo, entonces ning\'un primo impar $t$ puede dividir a $e$ (pues escribir $e = j t$ con $j \ge 1$ contradir\'ia la Parte~1). Por inducci\'on fuerte sobre $e \ge 1$, si $e > 1$ el \'unico factor primo posible de $e$ es $2$, luego $e = 2 k'$ con $1 \le k' < e$ sin divisores primos impares; aplicando la hip\'otesis inductiva $k' = 2^m$, se concluye $e = 2^{m+1}$.
+
+\section*{Paso 4. Factorizaci\'on de $x^{14} + 1$ y coprimalidad exacta $\gcd(A, B) = 1$}
+
+Supongamos ahora que existen $x, y \in \mathbb{N}$ con $x \ge 3$ impar y $2 y^2 = x^{14} + 1$. Como $x$ es impar, $x^2 + 1$ es par; sea $A = (x^2 + 1)/2$. Definimos el polinomio ciclot\'omico
+\[
+B = (x^{12} - x^{10}) + (x^8 - x^6) + (x^4 - x^2) + 1 \in \mathbb{N}.
+\]
+En $\mathbb{Z}$ se verifica la identidad algebraica exacta $(x^2 + 1) B = x^{14} + 1$, de donde $2 A B = 2 y^2$ y por tanto $A B = y^2$.
+
+Probamos que $\gcd(A, B) = 1$. Si existiera un primo $p \mid \gcd(A, B)$, entonces $p \mid (x^2 + 1)$ y $p \mid B$. Usando la identidad exacta en $\mathbb{Z}$
+\[
+7 = B - (x^2 + 1)\bigl(x^{10} - 2x^8 + 3x^6 - 4x^4 + 5x^2 - 6\bigr),
+\]
+deducimos $p \mid 7$, lo cual obliga a $p = 7$. Sin embargo, los residuos cuadr\'aticos m\'odulo $7$ son exactamente
+\[
+x^2 \bmod 7 \in \{0, 1, 2, 4\} \implies (x^2 + 1) \bmod 7 \in \{1, 2, 3, 5\},
+\]
+nunca $0$. Esta contradicci\'on prueba $\gcd(A, B) = 1$. Al ser $A B = y^2$ con $\gcd(A, B) = 1$, la identidad $\gcd(B, y)^2 = \gcd(B^2, y^2) = \gcd(B^2, A B) = B \cdot \gcd(B, A) = B$ garantiza que $B = z^2$ con $z = \gcd(B, y)$.
+
+\section*{Paso 5. Encajonamiento polin\'omico de Runge sobre $64 B$ y cierre de la Parte~2}
+
+Como $B = z^2$, el entero $64 B = (8 z)^2$ es un cuadrado perfecto. Definimos
+\[
+M = 8 x^6 - 4 x^4 + 3 x^2 - 3.
+\]
+Para $x \ge 3$ se tiene $x^2 \ge 9$, $x^4 \ge 9 x^2$ y $x^6 \ge 9 x^4$, por lo que $8 x^6 + 3 x^2 \ge 4 x^4 + 3$ y $M \in \mathbb{N}$. Evaluando exactamente en $\mathbb{Z}$ las dos diferencias respecto a $M^2$ y $(M + 1)^2$:
+\begin{align*}
+64 B - M^2 &= 8 x^6 + 31 x^4 - 46 x^2 + 55,\\
+(M + 1)^2 - 64 B &= 8 x^6 - 39 x^4 + 52 x^2 - 60.
+\end{align*}
+Para obtener las cotas cuantitativas \'optimas en $x \ge 3$ ($x^2 \ge 9$), restamos los valores en $x = 3$ ($7\,984$ y $3\,081$) y factorizamos exactamente:
+\begin{align*}
+(8 x^6 + 31 x^4 - 46 x^2 + 55) - 7\,984 &= (x^2 - 9)(8 x^4 + 103 x^2 + 881) \ge 0,\\
+(8 x^6 - 39 x^4 + 52 x^2 - 60) - 3\,081 &= (x^2 - 9)(8 x^4 + 33 x^2 + 349) \ge 0.
+\end{align*}
+Por tanto, para todo $x \ge 3$:
+\[
+64 B - M^2 \ge 7\,984 > 0 \qquad\text{y}\qquad (M + 1)^2 - 64 B \ge 3\,081 > 0,
+\]
+es decir,
+\[
+M^2 < (8 z)^2 < (M + 1)^2.
+\]
+Esto forzar\'ia $M < 8 z < M + 1$ en $\mathbb{N}$, imposible. Queda completada la \textbf{Parte~2 del Teorema \#1564}.
+
+\section*{Paso 6. Testigos aritm\'eticos exactos y necesidad estricta de las hip\'otesis}
+
+\begin{enumerate}
+\item \textbf{Casos no ramificado y ramificado de la Parte~1:}
+\begin{itemize}
+\item $(q, j, t) = (3, 1, 3)$: $x = 9$, $H_j = 5$, $B = 73$, $\gcd(73, 10) = 1$, $H = 365 = 5 \cdot 73$ ($p_1 = 5$, $p_2 = 73$).
+\item $(q, j, t) = (3, 1, 5)$ (caso ramificado $t = 5 \mid 10 = x + 1$): $x = 9$, $H_j = 5$, $B = 5\,905 = 5 \cdot 1181$, $\gcd(5905, 10) = 5$ y $25 \nmid 5905$, $H = 29\,525 = 5^2 \cdot 1181$ ($p_1 = 5$, $p_2 = 1181$).
+\item $(q, j, t) = (5, 1, 3)$: $x = 25$, $H_j = 13$, $B = 601$, $H = 7\,813 = 13 \cdot 601$ ($p_1 = 13$, $p_2 = 601$).
+\end{itemize}
+\item \textbf{Necesidad de divisor primo impar en la Parte~1:} Cuando $e = 2^m$, existen hipotenusas primas exactas:
+\[
+2 \cdot 5 = 3^2 + 1,\qquad 2 \cdot 41 = 3^4 + 1,\qquad 2 \cdot 13 = 5^2 + 1,\qquad 2 \cdot 1201 = 7^4 + 1,
+\]
+donde $5, 41, 13, 1201$ son primos.
+\item \textbf{Necesidad de $3 \le x$ en la Parte~2:} Para $x = 1$ (impar $< 3$), $2 \cdot 1^2 = 1^{14} + 1$ tiene la soluci\'on exacta $(x, y) = (1, 1)$, y en efecto $(M(1) + 1)^2 - 64 B(1) = 25 - 64 = -39 < 0$ rompe el encajonamiento de Runge.
+\end{enumerate}
+
+\section*{Paso 7. Correspondencia formal en Lean~4.36.0 y alcance honesto}
+
+Los m\'odulos \texttt{Teorema1564HipotenusaPotenciaMul7.lean} y \texttt{Teorema1564Hipotenusa\allowbreak PotenciaMul7Verificado.lean} compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{lean -j 1}) con \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS = 0}:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{4.9cm}|p{5.6cm}|p{4.5cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{cierre\_hipotenusa\_\allowbreak potencia\_primo\_e\_impar\_\allowbreak y\_mul7\_sector\_mixto\_\allowbreak c2\_8\_163} & Teorema \#1564: dos primos en $H$ (Parte 1) e imposibilidad de $2 y^2 = x^{14} + 1$ (Parte 2) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{corolario\_exponente\_\allowbreak potencia\_de\_dos\_1564} & $2 p^k = q^{2e} + 1 \implies \exists m,\; e = 2^m$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{certificado\_brecha\_\allowbreak runge\_1564} & Identidades de $64 B - M^2 \ge 7984$ y $(M+1)^2 - 64 B \ge 3081$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{necesidad\_hipotesis\_\allowbreak y\_fronteras\_1564} & Testigos primos $H \in \{5, 41, 13, 1201\}$ y frontera $(1, 1)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{testigos\_zsigmondy\_\allowbreak parte1\_1564} & Casos no ramificado ($365, 7813$) y ramificado ($29525$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{teorema\_maestro\_1564\_\allowbreak hipotenusa\_potencia\_mul7} & S\'intesis maestra del Logro \#38 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{center}
+
+Se reitera que este cierre cubre incondicionalmente la rama $H = p^k$ con $t \mid e$ ($t$ primo impar) y la ecuaci\'on $2 y^2 = x^{14} + 1$ ($x \ge 3$ impar) dentro de la Secci\'on~8.163, sin resolver por s\'i solo la rama $e = 2^m$, las dem\'as subramas de $c = 2$, el cierre global de $N_3$ ni $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}
